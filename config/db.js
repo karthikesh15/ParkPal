@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const connectDB = async () => {
   try {
-    await mongoose.connect("mongodb+srv://sdkarthikesh:spfavkk15@clusterkarthikesh.e11rhfm.mongodb.net/?appName=Clusterkarthikesh", {
+    await mongoose.connect("", {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });
@@ -14,3 +14,6 @@ const connectDB = async () => {
 };
 
 module.exports = connectDB;
+
+//mongodb+srv://sdkarthikesh:spfavkk15@clusterkarthikesh.e11rhfm.mongodb.net/?appName=Clusterkarthikesh
+
