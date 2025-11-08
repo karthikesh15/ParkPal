@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Booking History | ParkPal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="js/app.js"></script>
+  <style>
+    /* Center container */
+    .booking-history-container {
+      min-height: 60vh;
+      padding: 48px 24px;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(135deg, #c6e9ff 65%, #b9f1f4 100%);
+    }
+    .booking-history-content {
+      max-width: 750px;
+      width: 100%;
+    }
+    /* Title area */
+    .booking-history-title {
+      display: flex;
+      align-items: center;
+      font-size: 2.15em;
+      font-weight: 700;
+      color: #267ae0;
+      margin-bottom: 28px;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+    .booking-history-title i {
+      margin-right: 12px;
+      font-size: 1.54em;
+    }
+    /* Glass box for table */
+    .history-table-box {
+      background: rgba(255,255,255,0.9);
+      border-radius: 22px;
+      padding: 22px 26px;
+      box-shadow: 0 20px 50px #0b92df3f;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 1.05em;
+    }
+    thead tr {
+      border-bottom: 2px solid #b5d1f3;
+    }
+    th, td {
+      padding: 15px 12px;
+      text-align: left;
+      color: #3b434a;
+    }
+    tbody tr:nth-child(odd) {
+      background: #f2faff;
+    }
+    /* Action link buttons */
+    .action-link {
+      background: #267ae0;
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92em;
+      box-shadow: 0 4px 19px #1862c3aa;
+    }
+    .action-link:hover {
+      background: #1662bb;
+    }
+    /* Responsive */
+    @media (max-width: 720px) {
+      .booking-history-container {
+        padding: 32px 12px;
+      }
+      .booking-history-title {
+        font-size: 1.7em;
+      }
+      th, td {
+        padding: 12px 6px;
+        font-size: 0.94em;
+      }
+      .action-link {
+        padding: 8px 10px;
+        font-size: 0.86em;
+      }
+    }
+  .top{
+    font-size: large;
+  }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-logo">
+    <i class="ri-parking-box-fill"></i> ParkPal User
+  </div>
+  <nav class="top">
+    <a href="locations.html">Locations</a>
+    <a href="user-dashboard.html">Dashboard</a>
+    <a href="booking.html">Book Slot</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn" onclick="location.href='index.html'"><i class="ri-logout-box-line"></i> Log out</button>
+  </div>
+</header>
+
+<div class="booking-history-container">
+  <div class="booking-history-content">
+    <div class="booking-history-title">
+      <i class="ri-history-line"></i> Booking History
+    </div>
+    <div class="history-table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Venue</th>
+            <th>Slot</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Cancel?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Main Street Lot</td>
+            <td>A1</td>
+            <td>2025-10-02</td>
+            <td>09:00</td>
+            <td>Upcoming</td>
+            <td><button class="action-link" onclick="cancelBooking(1)"><i class="ri-close-circle-line"></i> Cancel</button></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Mall Garage</td>
+            <td>B2</td>
+            <td>2025-09-25</td>
+            <td>17:30</td>
+            <td>Completed</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Office Park B</td>
+            <td>C1</td>
+            <td>2025-08-18</td>
+            <td>11:00</td>
+            <td>Cancelled</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo"><i class="ri-parking-box-fill"></i> ParkPal</div>
+      <div class="footer-desc">
+        Revolutionizing urban parking with smart technology.<br />
+        Find, book, and pay for parking spots instantly with our innovative platform.
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="ri-facebook-fill"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+        <a href="#"><i class="ri-linkedin-fill"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Locations</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Stay Connected</h4>
+      <div class="footer-contact"><i class="ri-mail-line"></i> customer.support@parkpal.com</div>
+      <div class="footer-contact"><i class="ri-phone-line"></i> +1 (777) 478-1048</div>
+      <div class="footer-contact"><i class="ri-building-line"></i> No 26, Gandhi Street, R P Colony, Chennai</div>
+      <div class="footer-newsletter">
+        Get updates on new features and parking locations.<br><br>
+        <input type="email" placeholder="Enter your email" />
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 ParkPal. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Login | ParkPal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #013c7b 30%, #00bd9c 90%);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .signin-container {
+      background: white;
+      max-width: 900px;
+      width: 90%;
+      flex: 1 0 auto;
+      display: flex;
+      border-radius: 22px;
+      box-shadow: 0 20px 40px #0474c932;
+      overflow: hidden;
+      margin: 48px auto 40px auto;
+    }
+
+    .signin-info, .signin-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 40px;
+    }
+
+    .signin-info {
+      background: linear-gradient(to bottom right, #013c7b, #00bd9c);
+      color: white;
+      font-weight: 700;
+      font-size: 2.8em;
+      letter-spacing: 0.07em;
+      gap: 18px;
+      padding-left: 60px;
+    }
+
+    .signin-info span.accent {
+      color: #91ffb7;
+    }
+
+    .signin-form h2 {
+      margin-bottom: 32px;
+      font-weight: 700;
+      font-size: 1.9em;
+      color: #0492ea;
+    }
+
+    label {
+      font-weight: 600;
+      color: #444a4f;
+      font-size: 1.02em;
+      margin-bottom: 6px;
+      display: block;
+      margin-top: 18px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px solid #bdeafc;
+      font-size: 1.05em;
+      transition: border-color 0.27s;
+    }
+
+    input:focus {
+      border-color: #0492ea;
+      outline: none;
+    }
+
+    button {
+      margin-top: 30px;
+      background: #0492ea;
+      border: none;
+      width: 100%;
+      padding: 15px;
+      font-weight: 700;
+      font-size: 1.18em;
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 22px #0381c1cc;
+      transition: background 0.25s;
+    }
+
+    button:hover {
+      background: #067dd9;
+    }
+
+    @media (max-width: 800px) {
+      .signin-container {
+        flex-direction: column;
+        height: auto;
+        margin: 30px auto 20px auto;
+      }
+      .signin-info {
+        padding-left: 32px;
+        font-size: 2.2em;
+        text-align: center;
+        border-radius: 0 0 22px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-logo"><i class="ri-parking-box-fill"></i> ParkPal Admin</div>
+    <nav class="top">
+      <a href="#">Dashboard</a>
+      <a href="#">Locations</a>
+      <a href="#">Slots</a>
+      <a href="#">Bookings</a>
+      <a href="#">Queries</a>
+    </nav>
+    <div class="header-actions">
+      <a href="signin.html" style="color:white; font-weight:600;" class="btn">User Sign In</a>
+    </div>
+  </header>
+
+  <div class="signin-container">
+    <div class="signin-info">
+      Admin Portal<br />
+      <span class="accent">Secure Access</span>
+    </div>
+
+    <div class="signin-form">
+      <h2><i class="ri-user-shield-line" style="color:#0492ea; margin-right: 10px;"></i> Admin Login</h2>
+      
+      <form id="adminForm">
+        <label for="adminid">Admin ID</label>
+        <input type="text" id="adminid" required placeholder="Enter admin ID" />
+        
+        <label for="adminpwd">Password</label>
+        <input type="password" id="adminpwd" required placeholder="Enter password" />
+        
+        <button type="submit">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div>
+        <div class="footer-logo"><i class="ri-parking-box-fill"></i> ParkPal</div>
+        <div class="footer-desc">
+          Revolutionizing urban parking with smart technology.<br />
+          Manage users, slots, and bookings securely from one dashboard.
+        </div>
+        <div class="footer-social">
+          <a href="#"><i class="ri-facebook-fill"></i></a>
+          <a href="#"><i class="ri-twitter-fill"></i></a>
+          <a href="#"><i class="ri-instagram-line"></i></a>
+          <a href="#"><i class="ri-linkedin-fill"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Admin Links</h4>
+        <ul>
+          <li><a href="#">Dashboard</a></li>
+          <li><a href="#">Manage Slots</a></li>
+          <li><a href="#">User Queries</a></li>
+          <li><a href="#">Reports</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2025 ParkPal Admin. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("adminForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const adminId = document.getElementById("adminid").value.trim();
+      const password = document.getElementById("adminpwd").value.trim();
+
+      try {
+        const res = await fetch("http://localhost:5000/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminId, password }),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          alert("✅ " + data.message);
+          window.location.href = "admin-dashboard.html";
+        } else {
+          alert("❌ " + data.message);
+        }
+      } catch (err) {
+        alert("⚠️ Server error: Failed to connect");
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

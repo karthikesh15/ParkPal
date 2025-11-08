@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Parking Locations | ParkPal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Container for page content */
+    .locations-container {
+      min-height: 60vh;
+      padding: 50px 22px;
+      background: linear-gradient(135deg, #c6e9ff 75%, #b5f5fb 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .locations-content {
+      max-width: 540px;
+      width: 100%;
+    }
+    .feature-title {
+      font-family: 'Poppins', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 2em;
+      color: #0e65ae;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 20px 54px #0799f533;
+      border-radius: 22px;
+      padding: 22px 28px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 22px;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: #2e3a4b;
+      font-size: 1.1em;
+    }
+    .icon-green {
+      background: #31d17a;
+      color: white;
+      font-size: 1.7em;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 14px #3be25657;
+      flex-shrink: 0;
+    }
+    .icon-blue {
+      background: #267ae0;
+      color: white;
+      font-size: 1.7em;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 14px #397fd7af;
+      flex-shrink: 0;
+    }
+    .feature-card div > div:first-child {
+      flex: 1;
+      font-weight: 600;
+    }
+    .feature-card div > button {
+      margin-top: 12px;
+      padding: 10px 20px;
+      font-weight: 600;
+      font-size: 1em;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      background: #0e65ae;
+      color: white;
+      box-shadow: 0 6px 20px #0c4c7c72;
+      transition: background-color 0.27s ease;
+    }
+    .feature-card div > button:hover {
+      background: #084378;
+    }
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .locations-container {
+        padding: 40px 16px;
+      }
+      .feature-title {
+        font-size: 1.7em;
+      }
+      .feature-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .feature-card div > button {
+        width: 100%;
+        margin-top:18px;
+      }
+    }
+  .top{
+    font-size: large;
+  }
+  </style>
+
+</head>
+<body>
+<header>
+  <div class="header-logo"><i class="ri-parking-box-fill"></i> ParkPal User</div>
+  <nav class="top">
+    <a href="user-dashboard.html">Dashboard</a>
+    <a href="booking.html">Book Slot</a>
+    <a href="history.html">History</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn" onclick="location.href='index.html'"><i class="ri-logout-box-line"></i> Log out</button>
+  </div>
+</header>
+
+<div class="locations-container">
+  <div class="locations-content">
+    <div class="feature-title">Parking Locations</div>
+  </div>
+</div>
+
+<script>
+async function loadLocations() {
+  try {
+    const response = await fetch("http://localhost:5000/api/admin/locations");
+    const locations = await response.json();
+
+    const container = document.querySelector(".locations-content");
+    container.innerHTML = '<div class="feature-title">Parking Locations</div>';
+
+    if (!locations.length) {
+      container.innerHTML += "<p>No locations available yet.</p>";
+      return;
+    }
+
+    locations.forEach(loc => {
+      const card = document.createElement("div");
+      card.className = "feature-card";
+      card.innerHTML = `
+        <span class="icon icon-green"><i class="ri-map-pin-line"></i></span>
+        <div>
+          <div><b>${loc.venue}</b> – ${loc.address}</div>
+          <button onclick="viewSlots('${loc.venue}')"><i class="ri-eye-line"></i> View Slots</button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  } catch (error) {
+    console.error("Error loading locations:", error);
+  }
+}
+
+function viewSlots(venueName) {
+  localStorage.setItem("selectedVenue", venueName);
+  window.location.href = "location-slots.html";
+}
+
+loadLocations();
+</script>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo"><i class="ri-parking-box-fill"></i> ParkPal</div>
+      <div class="footer-desc">
+        Revolutionizing urban parking with smart technology.<br>
+        Find, book, and pay for parking spots instantly with our innovative platform.
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="ri-facebook-fill"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+        <a href="#"><i class="ri-linkedin-fill"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Locations</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Stay Connected</h4>
+      <div class="footer-contact"><i class="ri-mail-line"></i> customer.support@parkpal.com</div>
+      <div class="footer-contact"><i class="ri-phone-line"></i> +1 (777) 478-1048</div>
+      <div class="footer-contact"><i class="ri-building-line"></i> No 26, Gandhi Street, R P Colony, Chennai</div>
+      <div class="footer-newsletter">
+        Get updates on new features and parking locations.<br><br>
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 ParkPal. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

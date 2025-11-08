@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book a Slot | ParkPal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .top{
+    font-size: large;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-logo">
+    <i class="ri-parking-box-fill"></i>
+    ParkPal User
+  </div>
+  <nav class="top">
+    <a href="locations.html">Locations</a>
+    <a href="user-dashboard.html">Dashboard</a>
+    <a href="history.html">History</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn" onclick="location.href='index.html'"><i class="ri-logout-box-line"></i> Log out</button>
+  </div>
+</header>
+<div class="booking-container">
+  <div class="booking-card">
+    <span class="icon icon-blue"><i class="ri-bookmark-line"></i></span>
+    <div style="flex:1;">
+      <div class="feature-title">Slot Booking Form</div>
+      <form id="bookingForm" style="margin-top:18px;">
+        <label for="venue">Venue</label>
+        <select id="venue" required>
+          <option value="">-- Select Venue --</option>
+        </select>
+
+        <label for="slot">Slot No.</label>
+        <select id="slot" required>
+          <option>A1</option>
+          <option>B2</option>
+        </select>
+        <label for="date">Date</label>
+        <input type="date" id="date" required>
+        <label for="time">Time</label>
+        <input type="time" id="time" required>
+        <button class="btn" type="submit" style="width:100%;margin-top:12px;">
+        <i class="ri-bookmark-fill"></i> Book Now
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const venueInput = document.getElementById("venue");
+  // Fetch all venues from backend and populate dropdown
+fetch("http://localhost:5000/api/admin/locations")
+  .then(res => res.json())
+  .then(venues => {
+    const venueSelect = document.getElementById("venue");
+    venues.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v.name; // assuming your Venue model has "name" field
+      opt.textContent = v.name;
+      venueSelect.appendChild(opt);
+    });
+  })
+  .catch(err => console.error("Error loading venues:", err));
+
+  const slotInput = document.getElementById("slot");
+
+
+  // Handle form submission
+  document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const bookingData = {
+      user: localStorage.getItem("loggedInUser") || "guest@example.com", // placeholder if login not implemented
+      venue: venueInput.value,
+      slot: slotInput.value,
+      date: document.getElementById("date").value,
+      time: document.getElementById("time").value,
+      status: "active"
+    };
+
+    try {
+      const res = await fetch("http://localhost:5000/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bookingData)
+      });
+
+      if (res.ok) {
+        alert("✅ Slot booked successfully!");
+        localStorage.removeItem("selectedSlot");
+        window.location.href = "history.html";
+      } else {
+        alert("❌ Booking failed. Please try again.");
+      }
+    } catch (error) {
+      console.error("Booking error:", error);
+      alert("Error connecting to server.");
+    }
+  });
+});
+</script>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo"><i class="ri-parking-box-fill"></i> ParkPal</div>
+      <div class="footer-desc">
+        Revolutionizing urban parking with smart technology.<br>
+        Find, book, and pay for parking spots instantly with our innovative platform.
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="ri-facebook-fill"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+        <a href="#"><i class="ri-linkedin-fill"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Locations</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Stay Connected</h4>
+      <div class="footer-contact"><i class="ri-mail-line"></i> customer.support@parkpal.com</div>
+      <div class="footer-contact"><i class="ri-phone-line"></i> +1 (777) 478-1048</div>
+      <div class="footer-contact"><i class="ri-building-line"></i> No 26, Gandhi Street, R P Colony, Chennai</div>
+      <div class="footer-newsletter">
+        Get updates on new features and parking locations.<br><br>
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 ParkPal. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

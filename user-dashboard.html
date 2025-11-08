@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Dashboard | ParkPal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<style>
+  .top{
+    font-size: large;
+  }
+</style>
+<body>
+<header>
+  <div class="header-logo"><i class="ri-parking-box-fill"></i> ParkPal User</div>
+  <nav class="top">
+    <a href="locations.html">Locations</a>
+    <a href="booking.html">Book Slot</a>
+    <a href="history.html">History</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn" onclick="location.href='index.html'"><i class="ri-logout-box-line"></i> Log out</button>
+  </div>
+</header>
+
+<style>
+.dashboard-container {
+  min-height: 62vh;
+  padding: 50px 12px 40px 12px;
+  background: linear-gradient(135deg, #d6f4f9 70%, #e3eeff 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.dashboard-cards {
+  width: 100%;
+  max-width: 660px;
+}
+.dashboard-title {
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 2em;
+  font-weight: 800;
+  color: #086bd9;
+  letter-spacing: 0.02em;
+  text-align: center;
+  margin-bottom: 36px;
+}
+.user-feature-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 700px) {
+  .user-feature-list {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+.user-dash-card {
+  background: rgba(255,255,255,0.96);
+  border-radius: 19px;
+  box-shadow: 0 12px 26px #1777bf17;
+  padding: 28px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: transform 0.17s, box-shadow 0.2s;
+  cursor: pointer;
+  border-left: 5px solid #0897c8;
+  position: relative;
+}
+.user-dash-card:hover {
+  transform: translateY(-6px) scale(1.025);
+  box-shadow: 0 24px 44px #12a2fc32;
+  border-left: 5px solid #267ae0;
+}
+.user-dash-icon {
+  min-width: 42px;
+  min-height: 42px;
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg,#108dd4 57%,#11d2eb 100%);
+  color: #fff;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55em;
+  box-shadow: 0 3px 15px #1caad97e;
+  margin-right: 10px;
+}
+.user-dash-card:nth-child(2) .user-dash-icon {background: linear-gradient(135deg,#31d17a 47%,#63eecf 100%);}
+.user-dash-card:nth-child(3) .user-dash-icon {background: linear-gradient(135deg,#ffb605 57%,#ffd94b 100%);}
+.user-dash-card:nth-child(4) .user-dash-icon {background: linear-gradient(135deg,#267ae0 57%,#43afff 100%);}
+.user-dash-feature-content {
+  display: flex;
+  flex-direction: column;
+}
+.user-dash-feature-title {
+  font-size: 1.18em;
+  font-weight: 700;
+  color: #175596;
+  margin-bottom: 3px;
+  letter-spacing: 0.01em;
+}
+.user-dash-feature-desc {
+  color: #47516b;
+  font-size: 1.06em;
+}
+</style>
+
+<div class="dashboard-container">
+  <div class="dashboard-cards">
+    <div class="dashboard-title">
+      <i class="ri-dashboard-3-line" style="color:#267ae0; margin-right:10px;"></i>
+      User Dashboard
+    </div>
+    <div class="user-feature-list">
+      <div class="user-dash-card">
+        <span class="user-dash-icon"><i class="ri-map-pin-line"></i></span>
+        <div class="user-dash-feature-content">
+          <div class="user-dash-feature-title">Browse Locations</div>
+          <div class="user-dash-feature-desc">View and select available parking locations on a live city map.</div>
+        </div>
+      </div>
+      <div class="user-dash-card">
+        <span class="user-dash-icon"><i class="ri-parking-box-line"></i></span>
+        <div class="user-dash-feature-content">
+          <div class="user-dash-feature-title">Slot Availability</div>
+          <div class="user-dash-feature-desc">Check up-to-date slot status with real-time sensors and booking info.</div>
+        </div>
+      </div>
+      <div class="user-dash-card">
+        <span class="user-dash-icon"><i class="ri-timer-line"></i></span>
+        <div class="user-dash-feature-content">
+          <div class="user-dash-feature-title">Book & Cancel Slots</div>
+          <div class="user-dash-feature-desc">Book a parking slot or cancel anytime before your scheduled start.</div>
+        </div>
+      </div>
+      <div class="user-dash-card">
+        <span class="user-dash-icon"><i class="ri-history-line"></i></span>
+        <div class="user-dash-feature-content">
+          <div class="user-dash-feature-title">Booking History</div>
+          <div class="user-dash-feature-desc">Track all your current, past, and cancelled bookings at a glance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo"><i class="ri-parking-box-fill"></i> ParkPal</div>
+      <div class="footer-desc">
+        Revolutionizing urban parking with smart technology.<br>
+        Find, book, and pay for parking spots instantly with our innovative platform.
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="ri-facebook-fill"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+        <a href="#"><i class="ri-linkedin-fill"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Locations</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Stay Connected</h4>
+      <div class="footer-contact"><i class="ri-mail-line"></i> customer.support@parkpal.com</div>
+      <div class="footer-contact"><i class="ri-phone-line"></i> +1 (777) 478-1048</div>
+      <div class="footer-contact"><i class="ri-building-line"></i> No 26, Gandhi Street, R P Colony, Chennai</div>
+      <div class="footer-newsletter">
+        Get updates on new features and parking locations.<br><br>
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 ParkPal. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

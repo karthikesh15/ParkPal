@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All Bookings | ParkPal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .top { font-size: large; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-logo">
+    <i class="ri-parking-box-fill"></i> ParkPal Admin
+  </div>
+  <nav class="top">
+    <a href="admin-locations.html">Locations</a>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-slots.html">Manage Slots</a>
+    <a href="admin-queries.html">User Queries</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn" onclick="location.href='index.html'"><i class="ri-logout-box-line"></i> Log out</button>
+  </div>
+</header>
+
+<style>
+  .admin-bookings-container {
+    min-height: 60vh;
+    padding: 56px 14px 42px 14px;
+    background: linear-gradient(135deg, #def9ff 70%, #e6f2fc 100%);
+    display: flex;
+    justify-content: center;
+  }
+  .admin-bookings-content {
+    max-width: 760px;
+    width: 100%;
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 18px 54px #36adf633;
+    border-radius: 25px;
+    padding: 40px 34px 36px 34px;
+    font-family: 'Poppins', Arial, sans-serif;
+  }
+  .admin-bookings-title {
+    display: flex;
+    align-items: center;
+    font-size: 2em;
+    font-weight: 800;
+    color: #1376d3;
+    padding-bottom: 22px;
+    border-bottom: 2px solid #e7f2fd;
+    margin-bottom: 26px;
+  }
+  .admin-bookings-title i {
+    background: linear-gradient(135deg,#2e9ff2 47%,#8ce6ff 100%);
+    color: white;
+    border-radius: 14px;
+    font-size: 1.5em;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px #086bc444;
+    margin-right: 14px;
+  }
+  .bookings-table-box {
+    background: rgba(250,253,255,0.95);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px #00adf610;
+    padding: 16px 6px 6px 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.06em;
+    font-family: 'Poppins', Arial, sans-serif;
+  }
+  thead tr { border-bottom: 2px solid #b5d1f3; }
+  th, td {
+    padding: 13px 8px;
+    text-align: left;
+    color: #3b434a;
+  }
+  tbody tr:nth-child(odd) { background: #eef6fa; }
+  tbody tr:hover { background: #deeffc; transition: background 0.16s; }
+  .status-upcoming { color: #20c39e; font-weight: 700; }
+  .status-completed { color: #3a5ed5; font-weight: 700; }
+  .status-cancelled { color: #ea6161; font-weight: 700; }
+</style>
+
+<div class="admin-bookings-container">
+  <div class="admin-bookings-content">
+    <div class="admin-bookings-title">
+      <i class="ri-calendar-check-line"></i>
+      Active & Past Bookings
+    </div>
+    <div class="bookings-table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Venue</th>
+            <th>Slot</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="bookingTableBody">
+          <tr><td colspan="7" style="text-align:center;">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo"><i class="ri-parking-box-fill"></i> ParkPal</div>
+      <div class="footer-desc">
+        Revolutionizing urban parking with smart technology.<br>
+        Find, book, and pay for parking spots instantly with our innovative platform.
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="ri-facebook-fill"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+        <a href="#"><i class="ri-linkedin-fill"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  async function fetchBookings() {
+    try {
+      const res = await fetch("http://localhost:5000/api/admin/bookings");
+      const bookings = await res.json();
+
+      const tbody = document.getElementById("bookingTableBody");
+      tbody.innerHTML = "";
+
+      if (bookings.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>No bookings found</td></tr>";
+        return;
+      }
+
+      bookings.forEach((b, i) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${b.user || "Unknown"}</td>
+          <td>${b.venue || "N/A"}</td>
+          <td>${b.slot || "N/A"}</td>
+          <td>${b.date ? new Date(b.date).toISOString().split("T")[0] : "N/A"}</td>
+          <td>${b.time || "-"}</td>
+          <td class="${b.status ? "status-" + b.status.toLowerCase() : ""}">${b.status || "Pending"}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    } catch (err) {
+      console.error("Error fetching bookings:", err);
+      document.getElementById("bookingTableBody").innerHTML = "<tr><td colspan='7'>Error loading data</td></tr>";
+    }
+  }
+
+  fetchBookings();
+</script>
+</body>
+</html>

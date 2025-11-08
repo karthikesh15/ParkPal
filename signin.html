@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign In | ParkPal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #0492ea 30%, #34d9c7 90%);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .signin-container {
+      background: white;
+      max-width: 900px;
+      width: 90%;
+      flex: 1 0 auto;
+      display: flex;
+      border-radius: 22px;
+      box-shadow: 0 20px 40px #0474c932;
+      overflow: hidden;
+      margin: 48px auto 40px auto;
+    }
+
+    .signin-info, .signin-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 40px;
+    }
+
+    .signin-info {
+      background: linear-gradient(to bottom right, #013c7b, #00bd9c);
+      color: white;
+      font-weight: 700;
+      font-size: 2.8em;
+      letter-spacing: 0.07em;
+      gap: 18px;
+      padding-left: 60px;
+    }
+
+    .signin-info span.accent {
+      color: #91ffb7;
+    }
+
+    .signin-form h2 {
+      margin-bottom: 32px;
+      font-weight: 700;
+      font-size: 1.9em;
+      color: #0492ea;
+    }
+
+    label {
+      font-weight: 600;
+      color: #444a4f;
+      font-size: 1.02em;
+      margin-bottom: 6px;
+      display: block;
+      margin-top: 18px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px solid #bdeafc;
+      font-size: 1.05em;
+      transition: border-color 0.27s;
+    }
+
+    input:focus {
+      border-color: #0492ea;
+      outline: none;
+    }
+
+    button {
+      margin-top: 30px;
+      background: #0492ea;
+      border: none;
+      width: 100%;
+      padding: 15px;
+      font-weight: 700;
+      font-size: 1.18em;
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 22px #0381c1cc;
+      transition: background 0.25s;
+    }
+
+    button:hover {
+      background: #067dd9;
+    }
+
+    .signup-link {
+      margin-top: 22px;
+      font-size: 1em;
+      color: #626d76;
+    }
+
+    .signup-link a {
+      color: #0492ea;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 800px) {
+      .signin-container {
+        flex-direction: column;
+        height: auto;
+        margin: 30px auto 20px auto;
+      }
+      .signin-info {
+        padding-left: 32px;
+        font-size: 2.2em;
+        text-align: center;
+        border-radius: 0 0 22px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-logo"><i class="ri-parking-box-fill"></i> ParkPal User</div>
+    <nav class="top">
+      <a href="locations.html">Locations</a>
+      <a href="booking.html">Book Slot</a>
+      <a href="history.html">History</a>
+    </nav>
+  </header>
+
+  <div class="signin-container">
+    <div class="signin-info">
+      Smart Parking<br />
+      <span class="accent">Made Simple</span>
+    </div>
+
+    <div class="signin-form">
+      <h2><i class="ri-user-line" style="color:#0492ea; margin-right: 10px;"></i> User Sign In</h2>
+      
+      <form id="signinForm">
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="Enter your email" />
+        
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter your password" />
+        
+        <button type="submit">Sign In</button>
+      </form>
+
+      <div class="signup-link">
+        Don't have an account? <a href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div>
+        <div class="footer-logo"><i class="ri-parking-box-fill"></i> ParkPal</div>
+        <div class="footer-desc">
+          Revolutionizing urban parking with smart technology.<br />
+          Find, book, and pay for parking spots instantly with our innovative platform.
+        </div>
+        <div class="footer-social">
+          <a href="#"><i class="ri-facebook-fill"></i></a>
+          <a href="#"><i class="ri-twitter-fill"></i></a>
+          <a href="#"><i class="ri-instagram-line"></i></a>
+          <a href="#"><i class="ri-linkedin-fill"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Locations</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Stay Connected</h4>
+        <div class="footer-contact"><i class="ri-mail-line"></i> customer.support@parkpal.com</div>
+        <div class="footer-contact"><i class="ri-phone-line"></i> +1 (777) 478-1048</div>
+        <div class="footer-contact"><i class="ri-building-line"></i> No 26, Gandhi Street, R P Colony, Chennai</div>
+        <div class="footer-newsletter">
+          Get updates on new features and parking locations.<br><br>
+          <input type="email" placeholder="Enter your email" />
+          <button>Subscribe</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2025 ParkPal. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+document.getElementById("signinForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  try {
+    const res = await fetch("http://localhost:5000/api/auth/signin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      alert("✅ " + data.message);
+      window.location.href = "user-dashboard.html";
+    } else {
+      alert("❌ " + data.message);
+    }
+  } catch (err) {
+    alert("Server error: " + err.message);
+  }
+});
+</script>
+
+</body>
+</html>

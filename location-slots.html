@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slot Availability | ParkPal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .slot-availability-container {
+      min-height: 60vh;
+      padding: 56px 22px;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(140deg, #cef2ff 75%, #b5f5fb 100%);
+    }
+    .slot-availability-content {
+      max-width: 540px;
+      width: 100%;
+    }
+    .feature-title {
+      font-size: 2em;
+      font-weight: 700;
+      color: #168bcc;
+      font-family: 'Poppins', Arial, sans-serif;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 54px #0698ee3b;
+      border-radius: 22px;
+      padding: 22px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: #2b3946;
+      font-size: 1.09em;
+    }
+    .icon-green {
+      background: #31d17a;
+      color: #fff;
+      font-size: 1.7em;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 14px #3be25657;
+      flex-shrink: 0;
+    }
+    .icon-yellow {
+      background: #fbc542;
+      color: #545d64;
+      font-size: 1.7em;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 14px #fdf9be57;
+      flex-shrink: 0;
+    }
+    .icon-blue {
+      background: #267ae0;
+      color: #fff;
+      font-size: 1.7em;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 14px #397fd7af;
+      flex-shrink: 0;
+    }
+    .feature-card div > div:first-child {
+      flex: 1;
+      font-weight: 600;
+    }
+    .feature-card div > button {
+      margin-top: 12px;
+      align-self: flex-start;
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 1em;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: #168bcc;
+      color: white;
+      box-shadow: 0 6px 20px #126aab70;
+      transition: background-color 0.28s ease;
+    }
+    .feature-card div > button:disabled {
+      background: #b3c5ce;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .feature-card div > button:hover:not(:disabled) {
+      background: #0f5f91;
+    }
+  .top{
+    font-size: large;
+  }
+  </style>
+
+</head>
+<body>
+<header>
+  <div class="header-logo"><i class="ri-parking-box-fill"></i> ParkPal User</div>
+  <nav class="top">
+    <a href="locations.html">Locations</a>
+    <a href="user-dashboard.html">Dashboard</a>
+    <a href="booking.html">Book Slot</a>
+    <a href="history.html">History</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn" onclick="location.href='index.html'"><i class="ri-logout-box-line"></i> Log out</button>
+  </div>
+</header>
+
+<div class="slot-availability-container">
+  <div class="slot-availability-content">
+    <div class="feature-title">Parking Slot Availability</div>
+  </div>
+</div>
+
+<script>
+async function loadSlots() {
+  const selectedVenue = localStorage.getItem("selectedVenue");
+  const container = document.querySelector(".slot-availability-content");
+
+  if (!selectedVenue) {
+    container.innerHTML = "<p>No location selected!</p>";
+    return;
+  }
+
+  try {
+    // Fetch all locations
+    const locResponse = await fetch("http://localhost:5000/api/admin/locations");
+    const locations = await locResponse.json();
+
+    const currentLocation = locations.find(loc => loc.venue === selectedVenue);
+    if (!currentLocation) {
+      container.innerHTML = "<p>Location not found!</p>";
+      return;
+    }
+
+    // Fetch all slots
+    const slotResponse = await fetch("http://localhost:5000/api/admin/slots");
+    const slots = await slotResponse.json();
+
+    // Filter slots by venue name
+    const filteredSlots = slots.filter(slot => slot.venue === selectedVenue);
+
+    container.innerHTML = `<div class="feature-title">Parking Slots at ${selectedVenue}</div>`;
+
+    if (filteredSlots.length === 0) {
+      container.innerHTML += "<p>No slots available for this location.</p>";
+      return;
+    }
+
+    filteredSlots.forEach(slot => {
+      const statusClass =
+        slot.status === "Free" ? "icon-green" :
+        slot.status === "Occupied" ? "icon-yellow" :
+        "icon-blue";
+
+      const isAvailable = slot.status === "Free";
+
+      const card = document.createElement("div");
+      card.className = "feature-card";
+      card.innerHTML = `
+        <span class="icon ${statusClass}"><i class="ri-parking-fill"></i></span>
+        <div>
+          <div>${slot.slotNo} <span class="status-${slot.status.toLowerCase()}">${slot.status}</span></div>
+          <button ${!isAvailable ? "disabled" : ""} onclick="bookSlot('${slot._id}')">
+            <i class="ri-bookmark-line"></i> Book
+          </button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("❌ Error loading slots:", error);
+    container.innerHTML = "<p>Failed to load slot data.</p>";
+  }
+}
+
+function bookSlot(slotId) {
+  localStorage.setItem("selectedSlot", slotId);
+  window.location.href = "booking.html";
+}
+
+loadSlots();
+</script>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo"><i class="ri-parking-box-fill"></i> ParkPal</div>
+      <div class="footer-desc">
+        Revolutionizing urban parking with smart technology.<br>
+        Find, book, and pay for parking spots instantly with our innovative platform.
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="ri-facebook-fill"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+        <a href="#"><i class="ri-linkedin-fill"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Locations</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Stay Connected</h4>
+      <div class="footer-contact"><i class="ri-mail-line"></i> customer.support@parkpal.com</div>
+      <div class="footer-contact"><i class="ri-phone-line"></i> +1 (777) 478-1048</div>
+      <div class="footer-contact"><i class="ri-building-line"></i> No 26, Gandhi Street, R P Colony, Chennai</div>
+      <div class="footer-newsletter">
+        Get updates on new features and parking locations.<br><br>
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 ParkPal. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Locations | ParkPal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<style>
+  .top{
+    font-size: large;
+  }
+</style>
+<body>
+<header>
+  <div class="header-logo">
+    <i class="ri-parking-box-fill"></i> ParkPal Admin
+  </div>
+  <nav class="top">
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-slots.html">Manage Slots</a>
+    <a href="admin-bookings.html">Bookings</a>
+    <a href="admin-queries.html">User Queries</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn" onclick="location.href='index.html'"><i class="ri-logout-box-line"></i> Log out</button>
+  </div>
+</header>
+<style>
+.admin-locations-container {
+  min-height: 60vh;
+  padding: 58px 12px 38px 12px;
+  background: linear-gradient(140deg, #e5faff 72%, #e6f2fc 100%);
+  display: flex;
+  justify-content: center;
+}
+.admin-locations-content {
+  max-width: 700px;
+  width: 100%;
+}
+.locations-title-row {
+  display: flex;
+  align-items: center;
+  font-size: 2em;
+  font-weight: 800;
+  color: #169ad3;
+  font-family: 'Poppins', Arial, sans-serif;
+  margin-bottom: 34px;
+  gap: 14px;
+}
+.locations-title-row i {
+  background: linear-gradient(135deg,#31d17a 47%,#63eecf 100%);
+  color: white;
+  border-radius: 14px;
+  padding: 6px;
+  font-size: 1.45em;
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.locations-table-card {
+  background: rgba(255,255,255,0.97);
+  box-shadow: 0 14px 44px #39d7f923;
+  border-radius: 22px;
+  padding: 26px 20px 26px 20px;
+  margin-bottom: 34px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.05em;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+th, td {
+  padding: 13px 10px;
+  text-align: left;
+  color: #24476a;
+}
+th {
+  border-bottom: 2px solid #e1f7ff;
+  font-weight: 700;
+}
+tr:nth-child(odd) {
+  background: #eff9f9;
+}
+tr:hover {
+  background: #d7f6fd;
+}
+.action-link {
+  background: #267ae0;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  margin-right: 8px;
+  font-size: 0.93em;
+  transition: background 0.23s;
+}
+.action-link:hover {
+  background: #13b591;
+}
+.locations-form-card {
+  margin-top: 12px;
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.97);
+  box-shadow: 0 8px 28px #49d7ff1c;
+  border-radius: 21px;
+  padding: 34px 20px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+.locations-form-title {
+  font-size: 1.27em;
+  font-weight: 700;
+  color: #1b87ab;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.locations-form-title i {
+  color: #31d17a;
+  font-size: 1.34em;
+}
+.locations-form-card label {
+  font-weight: 600;
+  color: #214966;
+  font-size: 1.06em;
+  margin-bottom: 4px;
+  margin-top: 16px;
+  display: block;
+}
+.locations-form-card input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 2px solid #bdeafc;
+  background-color: #effaff;
+  font-size: 1.08em;
+  margin-bottom: 4px;
+  font-family: 'Poppins', Arial, sans-serif;
+  transition: border-color 0.29s;
+}
+.locations-form-card input:focus {
+  border-color: #267ae0;
+  outline: none;
+}
+.locations-form-card button {
+  margin-top: 24px;
+  width: 100%;
+  font-size: 1.18em;
+  font-weight: 700;
+  padding: 14px 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #31d17a 0%, #2eaffc 100%);
+  border: none;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 6px 22px #33eca4b5;
+  transition: background 0.24s;
+}
+.locations-form-card button:hover {
+  background: linear-gradient(90deg, #04a192 0%, #267ae0 100%);
+}
+@media (max-width: 700px) {
+  .admin-locations-content {
+    padding: 0;
+  }
+  .locations-table-card, .locations-form-card {
+    padding: 12px 4px;
+  }
+  .locations-title-row {
+    font-size: 1.3em;
+    margin-bottom: 18px;
+  }
+  th, td {
+    padding: 8px 4px;
+  }
+}
+</style>
+
+<div class="admin-locations-container">
+  <div class="admin-locations-content">
+    <div class="locations-title-row">
+      <i class="ri-map-pin-add-line"></i>
+      Manage Locations
+    </div>
+    <div class="locations-table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Venue</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Main Street Lot</td>
+            <td>Central Ave, Downtown</td>
+            <td>
+              <button class="action-link"><i class="ri-edit-2-line"></i> Edit</button>
+              <button class="action-link"><i class="ri-delete-bin-2-line"></i> Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Office Park B</td>
+            <td>Park Ave, Midtown</td>
+            <td>
+              <button class="action-link"><i class="ri-edit-2-line"></i> Edit</button>
+              <button class="action-link"><i class="ri-delete-bin-2-line"></i> Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <form class="locations-form-card">
+      <div class="locations-form-title"><i class="ri-add-circle-line"></i>Add New Location</div>
+      <label for="venue">Venue Name</label>
+      <input id="venue" type="text" placeholder="Enter venue name" required />
+      <label for="address">Address</label>
+      <input id="address" type="text" placeholder="Enter address" required />
+      <button type="submit">
+        <i class="ri-add-circle-line"></i> Add Location
+      </button>
+    </form>
+  </div>
+</div>
+<script>
+const API_URL = "http://localhost:5000/api/admin/locations";
+
+// 🔹 Load all locations from backend
+async function loadLocations() {
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    const tbody = document.querySelector("tbody");
+    tbody.innerHTML = "";
+
+    data.forEach(loc => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${loc.venue}</td>
+          <td>${loc.address}</td>
+          <td>
+            <button class="action-link" onclick="editLocation('${loc._id}', '${loc.venue}', '${loc.address}')">
+              <i class='ri-edit-2-line'></i> Edit
+            </button>
+            <button class="action-link" onclick="deleteLocation('${loc._id}')">
+              <i class='ri-delete-bin-2-line'></i> Delete
+            </button>
+          </td>
+        </tr>`;
+    });
+  } catch (err) {
+    console.error("❌ Failed to load locations:", err);
+  }
+}
+
+// 🔹 Add new location
+async function addLocation(e) {
+  e.preventDefault();
+  const venue = document.getElementById("venue").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const locationId = document.getElementById("address").value.trim();
+
+  if (!venue || !address || !locationId) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ venue, address, locationId })
+    });
+
+    if (!res.ok) throw new Error("Failed to add location");
+
+    const data = await res.json();
+    alert("✅ " + data.message);
+
+    document.getElementById("venue").value = "";
+    document.getElementById("address").value = "";
+    document.getElementById("locationId").value = "";
+    loadLocations();
+  } catch (err) {
+    console.error("❌ Error adding location:", err);
+    alert("Failed to connect to backend");
+  }
+}
+
+// 🔹 Edit existing location
+async function editLocation(id, oldVenue, oldAddress, oldLocationId) {
+  const venue = prompt("Enter new venue:", oldVenue);
+  const address = prompt("Enter new address:", oldAddress);
+  const locationId = prompt("Enter new locationId", oldLocationId);
+  if (!venue || !address || !locationId) return;
+
+  try {
+    const res = await fetch(`${API_URL}/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ venue, address, locationId })
+    });
+
+    const data = await res.json();
+    alert("✏️ " + data.message);
+    loadLocations();
+  } catch (err) {
+    console.error("❌ Error updating location:", err);
+  }
+}
+
+// 🔹 Delete location
+async function deleteLocation(id) {
+  if (!confirm("Are you sure you want to delete this location?")) return;
+
+  try {
+    const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+    const data = await res.json();
+    alert("🗑️ " + data.message);
+    loadLocations();
+  } catch (err) {
+    console.error("❌ Error deleting location:", err);
+  }
+}
+
+// 🔹 Initialize page
+document.querySelector("form").addEventListener("submit", addLocation);
+loadLocations();
+</script>
+
+
+
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo"><i class="ri-parking-box-fill"></i> ParkPal</div>
+      <div class="footer-desc">
+        Revolutionizing urban parking with smart technology.<br>
+        Find, book, and pay for parking spots instantly with our innovative platform.
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="ri-facebook-fill"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+        <a href="#"><i class="ri-instagram-line"></i></a>
+        <a href="#"><i class="ri-linkedin-fill"></i></a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Locations</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Stay Connected</h4>
+      <div class="footer-contact"><i class="ri-mail-line"></i> customer.support@parkpal.com</div>
+      <div class="footer-contact"><i class="ri-phone-line"></i> +1 (777) 478-1048</div>
+      <div class="footer-contact"><i class="ri-building-line"></i> No 26, Gandhi Street, R P Colony, Chennai</div>
+      <div class="footer-newsletter">
+        Get updates on new features and parking locations.<br><br>
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 ParkPal. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
